@@ -167,6 +167,8 @@ blockquote {
 blockquote small { font-size: 14px; color: var(--caramel); }
 
 a { color: var(--caramel); }
+#contact a { overflow-wrap: anywhere; font-weight: 600; }
+#contact a:hover { color: var(--choc); }
 footer { width: 100%; background: var(--choc); color: #fff; text-align: center; padding: 26px 20px; font-size: 14px; }
 
 /* Tablet and phone */
