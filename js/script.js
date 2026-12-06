@@ -51,6 +51,6 @@ form.onsubmit = (e) => {
     }
 
     window.location.href = 'mailto:' + EMAIL + 
-    '?subject=' + encodeURIComponent('YemaKal Order from' + document.getElementById('name').value) + 
+    '?subject=' + encodeURIComponent('YemaKal Order from ' + document.getElementById('name ').value) + 
     '&body=' + encodeURIComponent(message);
 };
