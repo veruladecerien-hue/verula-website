@@ -6,6 +6,7 @@ menu.onclick = () => menu.classList.remove('open');
 // 2. Order form
 const PRICE = 6;
 const PHONE = '+639944720396';
+const EMAIL = 'veruladecerien@gmail.com';
 
 const form = document.getElementById('order-form');
 const quantity = document.getElementById('quantity');
@@ -49,5 +50,7 @@ form.onsubmit = (e) => {
         message += '\nRoom: ' + room;
     }
 
-    window.location.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(message);
+    window.location.href = 'mailto:' + EMAIL + 
+    '?subject=' + encodeURIComponent('YemaKal Order from' + document.getElementById('name').value) + 
+    '&body=' + encodeURIComponent(message);
 };
