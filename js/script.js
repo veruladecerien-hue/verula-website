@@ -50,7 +50,29 @@ form.onsubmit = (e) => {
         message += '\nRoom: ' + room;
     }
 
-    window.location.href = 'mailto:' + EMAIL + 
-    '?subject=' + encodeURIComponent('YemaKal Order from ' + document.getElementById('name ').value) + 
-    '&body=' + encodeURIComponent(message);
+fetch('https://formsubmit.co/ajax/' + EMAIL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+        _subject: 'New YemaKal order from ' + document.getElementById('name').value,
+        message: message
+    })
+})
+.then(() => {
+    alert('Order sent! We will contact you soon.');
+    form.reset();
+    updateTotal();
+})
+.catch(() => alert('Could not send the order. Please text us at 0994 472 0396.'));
+
+        if (method.value === 'Classroom delivery') {
+        message += '\nRoom: ' + room;
+    }
+
+    fetch('https://formsubmit.co/ajax/' + EMAIL, {
+        ...
+    })
+    .then(...)
+    .catch(...);
 };
+
