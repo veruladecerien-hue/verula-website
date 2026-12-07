@@ -5,8 +5,6 @@ menu.onclick = () => menu.classList.remove('open');
 
 // 2. Order form
 const PRICE = 6;
-const PHONE = '0994 472 0396';
-const EMAIL = 'veruladecerien@gmail.com';
 
 const form = document.getElementById('order-form');
 const quantity = document.getElementById('quantity');
@@ -17,9 +15,11 @@ const date = document.getElementById('date');
 // Can't pick a date in the past
 date.min = new Date().toISOString().slice(0, 10);
 
-// Show the total
+// Show the total (and save it in the hidden field so it is emailed too)
 function updateTotal() {
-    document.getElementById('total').textContent = '₱' + quantity.value * PRICE;
+    const total = '₱' + quantity.value * PRICE;
+    document.getElementById('total').textContent = total;
+    document.getElementById('total-field').value = total;
 }
 quantity.oninput = updateTotal;
 
@@ -28,54 +28,19 @@ method.onchange = () => {
     roomLabel.hidden = method.value !== 'Classroom delivery';
 };
 
-// Send the order to our email
+// Check the form, then let it send to our email
 form.onsubmit = (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById('name').value;
     const room = document.getElementById('room').value;
-
     if (method.value === 'Classroom delivery' && room.trim() === '') {
+        e.preventDefault();
         alert('Please enter your grade, section and room.');
         return;
     }
-
-    let message =
-        'Hello YemaKal! I would like to order.\n' +
-        'Name: ' + name + '\n' +
-        'Quantity: ' + quantity.value + ' pcs\n' +
-        'Total: ₱' + quantity.value * PRICE + '\n' +
-        'Date: ' + date.value + '\n' +
-        'Method: ' + method.value;
-
-    if (method.value === 'Classroom delivery') {
-        message += '\nRoom: ' + room;
-    }
-
-    fetch('https://formsubmit.co/ajax/' + EMAIL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-            _subject: 'New YemaKal order from ' + name,
-            _captcha: 'false',
-            message: message
-        })
-    })
-    .then(res => res.json())
-    .then(data => {
-        console.log(data);
-        if (data.success === 'true' || data.success === true) {
-            alert('Order sent! We will contact you soon.');
-            form.reset();
-            roomLabel.hidden = true;
-            quantity.value = 10;
-            updateTotal();
-        } else {
-            alert('Not sent: ' + data.message);
-        }
-    })
-    .catch(err => {
-        console.log(err);
-        alert('Could not send the order. Please text us at ' + PHONE + '.');
-    });
+    updateTotal();
 };
+
+// After sending, FormSubmit brings the customer back here with #thanks
+if (window.location.hash === '#thanks') {
+    alert('Order sent! We will contact you soon.');
+    history.replaceState(null, '', window.location.pathname + '#order');
+}

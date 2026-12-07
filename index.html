@@ -122,32 +122,39 @@
             <h2>How to Order</h2>
             <ol>
                 <li>Fill in the form below.</li>
-                <li>Tap "Send order" to email us your order.</li>
+                <li>Tap "Send order" and your order goes straight to our email.</li>
                 <li>Pick it up, or we deliver to your classroom or office.</li>
             </ol>
 
-            <form id="order-form">
+            <form id="order-form" action="https://formsubmit.co/veruladecerien@gmail.com" method="POST">
+                <!-- Hidden settings for FormSubmit (these send the order to our email) -->
+                <input type="hidden" name="_subject" value="New YemaKal order">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://veruladecerien-hue.github.io/verula-website/#thanks">
+                <input type="hidden" name="Total" id="total-field" value="₱60">
+
                 <label>Your name
-                    <input type="text" id="name" required>
+                    <input type="text" id="name" name="Name" required>
                 </label>
 
                 <label>Quantity (pieces)
-                    <input type="number" id="quantity" value="10" min="1" required>
+                    <input type="number" id="quantity" name="Quantity" value="10" min="1" required>
                 </label>
 
                 <label>Pick-up or delivery?
-                    <select id="method">
+                    <select id="method" name="Method">
                         <option>Pick-up</option>
                         <option>Classroom delivery</option>
                     </select>
                 </label>
 
                 <label id="room-label" hidden>Grade, section and room
-                    <input type="text" id="room">
+                    <input type="text" id="room" name="Room">
                 </label>
 
                 <label>Preferred date
-                    <input type="date" id="date" required>
+                    <input type="date" id="date" name="Date" required>
                 </label>
 
                 <p>Total: <strong id="total">₱60</strong></p>
@@ -161,7 +168,7 @@
         <section id="bulk" class="dark">
 <div class="wrap">
             <h2>Bulk Orders and Events</h2>
-            <p>Class gatherings, faculty meetings, school events, stores and cafés. Choose 50 or more pieces in the form above, or text us for big orders.</p>
+            <p>Class gatherings, faculty meetings, school events, stores and cafés. Choose 50 or more pieces in the form above, or email or text us for big orders.</p>
             <a class="button" href="#order">Order in bulk</a>
         </div>
 </section>
@@ -192,15 +199,13 @@
 
         <!-- CONTACT -->
         <section id="contact">
-            
 <div class="wrap">
             <h2>Contact Us</h2>
             <p>Location: Valencia City, Bukidnon</p>
-            <p>Call or text: <a href="tel:+63994-472-0396">0994-472-0396</a></p>
+            <p>Call or text: <a href="tel:+639392547716">09392547716</a></p>
             <p>Email us: <a href="mailto:veruladecerien@gmail.com">veruladecerien@gmail.com</a></p>
             <p>Message us any time to order, ask about bulk prices, or set up classroom delivery.</p>
-            <p>Follow us: <a href="https://www.facebook.com/profile.php?id=61573435420381" target="_blank" rel="noopener">Facebook</a> </p>
-
+            <p>Follow us: <a href="https://www.facebook.com/profile.php?id=61573435420381" target="_blank" rel="noopener">Facebook</a></p>
         </div>
 </section>
     </main>
