@@ -122,17 +122,11 @@
             <h2>How to Order</h2>
             <ol>
                 <li>Fill in the form below.</li>
-                <li>Tap "Send order" and your order goes straight to our email.</li>
+                <li>Tap "Send order" and your email app opens with your order ready to send.</li>
                 <li>Pick it up, or we deliver to your classroom or office.</li>
             </ol>
 
-            <form id="order-form" action="https://formsubmit.co/veruladecerien@gmail.com" method="POST">
-                <!-- Hidden settings for FormSubmit (these send the order to our email) -->
-                <input type="hidden" name="_subject" value="New YemaKal order">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_next" value="https://veruladecerien-hue.github.io/verula-website/#thanks">
-                <input type="hidden" name="Total" id="total-field" value="₱60">
+            <form id="order-form">
 
                 <label>Your name
                     <input type="text" id="name" name="Name" required>

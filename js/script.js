@@ -5,6 +5,7 @@ menu.onclick = () => menu.classList.remove('open');
 
 // 2. Order form
 const PRICE = 6;
+const EMAIL = 'veruladecerien@gmail.com';
 
 const form = document.getElementById('order-form');
 const quantity = document.getElementById('quantity');
@@ -15,11 +16,9 @@ const date = document.getElementById('date');
 // Can't pick a date in the past
 date.min = new Date().toISOString().slice(0, 10);
 
-// Show the total (and save it in the hidden field so it is emailed too)
+// Show the total
 function updateTotal() {
-    const total = '₱' + quantity.value * PRICE;
-    document.getElementById('total').textContent = total;
-    document.getElementById('total-field').value = total;
+    document.getElementById('total').textContent = '₱' + quantity.value * PRICE;
 }
 quantity.oninput = updateTotal;
 
@@ -28,19 +27,31 @@ method.onchange = () => {
     roomLabel.hidden = method.value !== 'Classroom delivery';
 };
 
-// Check the form, then let it send to our email
+// Send the order to our email (opens the customer's email app with the order filled in)
 form.onsubmit = (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
     const room = document.getElementById('room').value;
+
     if (method.value === 'Classroom delivery' && room.trim() === '') {
-        e.preventDefault();
         alert('Please enter your grade, section and room.');
         return;
     }
-    updateTotal();
-};
 
-// After sending, FormSubmit brings the customer back here with #thanks
-if (window.location.hash === '#thanks') {
-    alert('Order sent! We will contact you soon.');
-    history.replaceState(null, '', window.location.pathname + '#order');
-}
+    let message =
+        'Hello YemaKal! I would like to order.\n' +
+        'Name: ' + name + '\n' +
+        'Quantity: ' + quantity.value + ' pcs\n' +
+        'Total: ₱' + quantity.value * PRICE + '\n' +
+        'Date: ' + date.value + '\n' +
+        'Method: ' + method.value;
+
+    if (method.value === 'Classroom delivery') {
+        message += '\nRoom: ' + room;
+    }
+
+    window.location.href = 'mailto:' + EMAIL +
+        '?subject=' + encodeURIComponent('YemaKal Order from ' + name) +
+        '&body=' + encodeURIComponent(message);
+};
